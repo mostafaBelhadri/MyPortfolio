@@ -3,8 +3,9 @@ import Link from "next/link"
 import { ArrowLeft, ExternalLink, Github } from "lucide-react"
 import { portfolioData } from "@/lib/portfolio-data"
 
-export default function ProjectPage({ params }: { params: { id: string } }) {
-  const project = portfolioData.projects.find((p) => p.id === params.id)
+export default async function ProjectPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
+  const project = portfolioData.projects.find((p) => p.id === id)
 
   if (!project) {
     return (
@@ -48,8 +49,6 @@ export default function ProjectPage({ params }: { params: { id: string } }) {
 
         {/* Project Header */}
         <div className="mb-8">
-          
-
           <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{project.title}</h1>
           <p className="text-lg text-muted-foreground mb-6">{project.description}</p>
 
